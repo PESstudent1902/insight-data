@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR404 — EVIDENCE DOSSIER</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- custom cursor -->
+<div id="f404-cursor">
+  <svg viewBox="0 0 28 28" fill="none">
+    <path d="M14 2 L17 20 L14 17 L11 20 Z" fill="#00f5ff" opacity=".9"/>
+    <path d="M8 13 L14 11 L20 13 L14 17 Z" fill="#00f5ff" opacity=".55"/>
+    <circle cx="14" cy="14" r="2" fill="#ff1744" opacity=".8"/>
+  </svg>
+</div>
+<div id="f404-cursor-dot"></div>
+<div id="unlock-flash"></div>
+<div id="toasts"></div>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav class="topnav">
+  <a class="nav-logo" href="index.html">MR<span>404</span></a>
+  <div class="nav-mid">
+    <div style="font-size:.58rem;letter-spacing:3px;">ELAPSED TIME</div>
+    <div class="nav-timer" id="nav-timer">00:00:00</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-live" id="nav-live">LIVE</div>
+    <div style="font-family:var(--M);font-size:.58rem;color:var(--txt3);letter-spacing:2px;" id="unlock-count">0/8 UNLOCKED</div>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD BODY ───────────────────────────────────────── -->
+<div class="dash-wrap">
+
+  <div class="dash-head">
+    <div class="dash-head-title">EVIDENCE DOSSIER</div>
+    <div class="dash-head-sub">CASE MW-2024-0315-ALPHA &nbsp;·&nbsp; CLASSIFY: TOP SECRET &nbsp;·&nbsp; FIVE PACKAGES &nbsp;·&nbsp; ELEVEN DATASETS &nbsp;·&nbsp; ONE TRUTH</div>
+    <div class="progress-bar" style="margin-top:1rem;">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+    <div style="font-family:var(--M);font-size:.58rem;color:var(--txt3);letter-spacing:3px;margin-top:.5rem;">
+      NEXT LAYER UNLOCKS IN: <span id="next-unlock" style="color:var(--cyan);">—</span>
+    </div>
+  </div>
+
+  <!-- layer cards injected here by JS -->
+  <div class="layers-grid" id="layers-grid"></div>
+
+</div><!-- /dash-wrap -->
+
+<!-- ══════════════════════════════════════════════════════════
+     DATA MODAL
+══════════════════════════════════════════════════════════ -->
+<div class="overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal scanlines">
+    <div class="modal-hdr">
+      <span class="modal-hdr-title" id="modal-title">LOADING…</span>
+      <div class="modal-hdr-right">
+        <span class="modal-rows-lbl" id="modal-rowcount"></span>
+        <button class="modal-close" onclick="closeModal()">✕ CLOSE</button>
+      </div>
+    </div>
+    <div class="modal-tabs">
+      <button class="mtab active" id="tab-table" onclick="switchTab('table')">⊞ &nbsp; DATA TABLE</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- content injected by JS -->
+    </div>
+  </div>
+</div>
+
+<script src="js/cursor.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
